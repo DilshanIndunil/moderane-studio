@@ -1,0 +1,686 @@
+@import "tailwindcss";
+
+:root {
+  --mod-ink: #1c1c1a;
+  --mod-ink-hover: #3a3a36;
+  --mod-paper: #f3f1ec;
+  --mod-stone: #e8e5df;
+  --mod-muted: #6e6b65;
+  --mod-border: #d9d5cd;
+  --mod-white: #ffffff;
+  --mod-charcoal: #2b2b28;
+  --mod-charcoal-hover: #34342f;
+  --mod-white-14: rgba(255, 255, 255, 0.14);
+  --mod-white-45: rgba(255, 255, 255, 0.45);
+  --mod-white-62: rgba(255, 255, 255, 0.62);
+  --mod-white-82: rgba(255, 255, 255, 0.82);
+  --mod-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  html {
+    background-color: var(--mod-paper);
+    color: var(--mod-ink);
+    font-family: var(--font-inter), "Inter", -apple-system, BlinkMacSystemFont,
+      "Segoe UI", sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scroll-behavior: smooth;
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: var(--mod-paper);
+    color: var(--mod-ink);
+    margin: 0;
+    padding: 0;
+    overflow-x: clip;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  ::selection {
+    background-color: var(--mod-ink);
+    color: var(--mod-paper);
+  }
+}
+
+/* Container matching Framer 1280px max + responsive 40/32/20px gutters */
+.mod-container {
+  width: 100%;
+  max-width: 1360px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 40px;
+  padding-right: 40px;
+}
+
+@media (max-width: 1199.98px) {
+  .mod-container {
+    padding-left: 32px;
+    padding-right: 32px;
+  }
+}
+
+@media (max-width: 809.98px) {
+  .mod-container {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+}
+
+/* Display Typography — optical sizing + exact Inter Display metrics */
+.mod-display {
+  font-family: var(--font-inter), "Inter", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 500;
+  letter-spacing: -0.035em;
+}
+
+.mod-h1-home {
+  font-size: 128px;
+  line-height: 0.92;
+  letter-spacing: -0.04em;
+  font-weight: 500;
+}
+
+@media (max-width: 1199.98px) {
+  .mod-h1-home {
+    font-size: 84px;
+    line-height: 0.94;
+  }
+}
+
+@media (max-width: 809.98px) {
+  .mod-h1-home {
+    font-size: 54px;
+    line-height: 0.96;
+  }
+}
+
+.mod-h1-page {
+  font-size: 80px;
+  line-height: 1;
+  letter-spacing: -0.035em;
+  font-weight: 500;
+}
+
+@media (max-width: 1199.98px) {
+  .mod-h1-page {
+    font-size: 60px;
+    line-height: 1.02;
+  }
+}
+
+@media (max-width: 809.98px) {
+  .mod-h1-page {
+    font-size: 42px;
+    line-height: 1.05;
+  }
+}
+
+.mod-h2 {
+  font-size: 52px;
+  line-height: 1.04;
+  letter-spacing: -0.03em;
+  font-weight: 500;
+}
+
+@media (max-width: 1199.98px) {
+  .mod-h2 {
+    font-size: 40px;
+    line-height: 1.06;
+  }
+}
+
+@media (max-width: 809.98px) {
+  .mod-h2 {
+    font-size: 34px;
+    line-height: 1.08;
+  }
+}
+
+.mod-h3 {
+  font-size: 34px;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  font-weight: 500;
+}
+
+@media (max-width: 809.98px) {
+  .mod-h3 {
+    font-size: 26px;
+    line-height: 1.15;
+  }
+}
+
+/* Section spacing matching decompiled Framer breakpoints (120/96/72px) */
+.mod-section {
+  padding-top: 120px;
+  padding-bottom: 120px;
+}
+
+.mod-section-bottom {
+  padding-top: 0;
+  padding-bottom: 120px;
+}
+
+.mod-section-newsletter {
+  padding-top: 96px;
+  padding-bottom: 96px;
+}
+
+@media (max-width: 1199.98px) {
+  .mod-section {
+    padding-top: 96px;
+    padding-bottom: 96px;
+  }
+  .mod-section-bottom {
+    padding-bottom: 96px;
+  }
+  .mod-section-newsletter {
+    padding-top: 80px;
+    padding-bottom: 80px;
+  }
+}
+
+@media (max-width: 809.98px) {
+  .mod-section {
+    padding-top: 72px;
+    padding-bottom: 72px;
+  }
+  .mod-section-bottom {
+    padding-bottom: 72px;
+  }
+  .mod-section-newsletter {
+    padding-top: 64px;
+    padding-bottom: 64px;
+  }
+}
+
+/* Signature Pill Button with 6px -> 18px Dot Expansion (0.4s no-bounce) */
+.mod-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 15px 26px;
+  border-radius: 100px;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  text-decoration: none;
+  border: 1px solid transparent;
+  transition: background-color 0.4s var(--mod-ease),
+    color 0.4s var(--mod-ease), border-color 0.4s var(--mod-ease);
+}
+
+.mod-btn-submit {
+  padding: 16px 28px;
+}
+
+.mod-btn-dot {
+  display: inline-block;
+  flex: none;
+  width: 6px;
+  height: 6px;
+  border-radius: 100px;
+  transition: width 0.4s var(--mod-ease), background-color 0.4s var(--mod-ease);
+}
+
+.mod-btn:hover .mod-btn-dot,
+.mod-btn:focus-visible .mod-btn-dot {
+  width: 18px;
+}
+
+.mod-btn-dark {
+  background-color: var(--mod-ink);
+  color: var(--mod-white);
+}
+.mod-btn-dark .mod-btn-dot {
+  background-color: var(--mod-white);
+}
+.mod-btn-dark:hover {
+  background-color: var(--mod-ink-hover);
+}
+
+.mod-btn-light {
+  background-color: var(--mod-white);
+  color: var(--mod-ink);
+}
+.mod-btn-light .mod-btn-dot {
+  background-color: var(--mod-ink);
+}
+.mod-btn-light:hover {
+  background-color: var(--mod-stone);
+}
+
+.mod-btn-outline {
+  background-color: transparent;
+  border-color: var(--mod-ink);
+  color: var(--mod-ink);
+}
+.mod-btn-outline .mod-btn-dot {
+  background-color: var(--mod-ink);
+}
+.mod-btn-outline:hover {
+  background-color: var(--mod-ink);
+  color: var(--mod-white);
+}
+.mod-btn-outline:hover .mod-btn-dot {
+  background-color: var(--mod-white);
+}
+
+.mod-btn-outline-light {
+  background-color: transparent;
+  border-color: var(--mod-white-45);
+  color: var(--mod-white);
+}
+.mod-btn-outline-light .mod-btn-dot {
+  background-color: var(--mod-white);
+}
+.mod-btn-outline-light:hover {
+  background-color: var(--mod-white);
+  border-color: var(--mod-white);
+  color: var(--mod-ink);
+}
+.mod-btn-outline-light:hover .mod-btn-dot {
+  background-color: var(--mod-ink);
+}
+
+/* Eyebrow Pill (exact 8px 14px, 11px, 0.18em uppercase) */
+.mod-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 14px;
+  border-radius: 100px;
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.mod-eyebrow-dark {
+  border: 1px solid var(--mod-ink);
+  color: var(--mod-ink);
+}
+
+.mod-eyebrow-light {
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  color: var(--mod-white);
+}
+
+/* Product Card Hover (scale 1 -> 1.05 in 0.7s + View piece tag opacity 0 -> 1 in 0.4s) */
+.mod-product-card {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.mod-product-media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 0.8 / 1;
+  border-radius: 6px;
+  overflow: hidden;
+  background-color: var(--mod-stone);
+}
+
+.mod-product-media-dark {
+  background-color: var(--mod-charcoal);
+}
+
+.mod-product-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1);
+  transition: transform 0.7s var(--mod-ease);
+  will-change: transform;
+}
+
+.mod-product-card:hover .mod-product-img {
+  transform: scale(1.05);
+}
+
+.mod-product-tag {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  padding: 8px 14px;
+  border-radius: 100px;
+  background-color: var(--mod-white);
+  color: var(--mod-ink);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s var(--mod-ease);
+}
+
+.mod-product-card:hover .mod-product-tag,
+.mod-product-card:focus-visible .mod-product-tag {
+  opacity: 1;
+}
+
+/* Category Card Hover (scale 1 -> 1.04 in 0.9s + bottom gradient shade) */
+.mod-category-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  height: 660px;
+  padding: 36px;
+  border-radius: 6px;
+  overflow: hidden;
+  background-color: var(--mod-stone);
+}
+
+@media (max-width: 1199.98px) {
+  .mod-category-card {
+    height: 540px;
+    padding: 28px;
+  }
+}
+
+@media (max-width: 809.98px) {
+  .mod-category-card {
+    height: 460px;
+    padding: 24px;
+  }
+}
+
+.mod-category-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1);
+  transition: transform 0.9s var(--mod-ease);
+  will-change: transform;
+}
+
+.mod-category-card:hover .mod-category-img {
+  transform: scale(1.04);
+}
+
+.mod-category-shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(20, 20, 18, 0) 40%,
+    rgba(20, 20, 18, 0.62) 100%
+  );
+  pointer-events: none;
+}
+
+/* Benefit Card Hover (0.4s smooth surface lift) */
+.mod-benefit-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 260px;
+  padding: 28px;
+  border-radius: 6px;
+  transition: background-color 0.4s var(--mod-ease);
+}
+
+.mod-benefit-light {
+  background-color: var(--mod-paper);
+  border: 1px solid var(--mod-border);
+}
+
+.mod-benefit-light:hover {
+  background-color: var(--mod-white);
+}
+
+.mod-benefit-dark {
+  background-color: var(--mod-charcoal);
+  border: 1px solid var(--mod-white-14);
+}
+
+.mod-benefit-dark:hover {
+  background-color: var(--mod-charcoal-hover);
+}
+
+/* Community Photo Tile Hover (exact opacity 1 -> 0.85 in 0.3s) */
+.mod-community-tile {
+  display: block;
+  position: relative;
+  aspect-ratio: 1 / 1;
+  border-radius: 6px;
+  overflow: hidden;
+  background-color: var(--mod-stone);
+  opacity: 1;
+  transition: opacity 0.3s var(--mod-ease);
+}
+
+.mod-community-tile:hover {
+  opacity: 0.85;
+}
+
+/* Journal Card Photo Hover (exact lrPCoGrbk scale 1 -> 1.05 in 0.7s) */
+.mod-journal-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1);
+  transition: transform 0.7s var(--mod-ease);
+  will-change: transform;
+}
+
+.mod-journal-card:hover .mod-journal-img {
+  transform: scale(1.05);
+}
+
+/* Contact Info Card Hover (exact qcHzBc5Xv-hover border #d9d5cd -> #1c1c1a in 0.4s) */
+.mod-contact-card {
+  background-color: var(--mod-white);
+  border: 1px solid var(--mod-border);
+  border-radius: 6px;
+  transition: border-color 0.4s var(--mod-ease);
+}
+
+.mod-contact-card:hover {
+  border-color: var(--mod-ink);
+}
+
+/* Policy Switcher Chip Hover (exact Legal whileHover: rgba(28,28,26,0.06) in 0.2s) */
+.mod-policy-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 10px 18px;
+  border-radius: 100px;
+  border: 1px solid var(--mod-border);
+  background-color: transparent;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--mod-ink);
+  text-decoration: none;
+  transition: background-color 0.2s var(--mod-ease),
+    border-color 0.2s var(--mod-ease), color 0.2s var(--mod-ease);
+}
+
+.mod-policy-chip:hover {
+  background-color: rgba(28, 28, 26, 0.06);
+}
+
+.mod-policy-chip-active {
+  border-color: var(--mod-ink);
+  background-color: var(--mod-ink);
+  color: var(--mod-white);
+}
+
+.mod-policy-chip-active:hover {
+  background-color: var(--mod-ink-hover);
+}
+
+/* Seamless Dark Marquee Ticker (72px tall, 40px gap, exact 45px/s via WAAPI fallback CSS) */
+@keyframes mod-marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.mod-ticker-track {
+  display: flex;
+  align-items: center;
+  width: max-content;
+  will-change: transform;
+}
+
+/* Above-the-Fold Hero Mount Entrance Animations (deterministic frame-0 start, 0.9s ease) */
+@keyframes mod-mount-y50 {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 50px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes mod-mount-y40 {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 40px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes mod-mount-y30 {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 30px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes mod-mount-fade {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+[data-mount-reveal="y50"] {
+  animation: mod-mount-y50 0.9s var(--mod-ease) var(--reveal-delay, 0s) both;
+  will-change: opacity, transform;
+}
+
+[data-mount-reveal="y40"] {
+  animation: mod-mount-y40 0.9s var(--mod-ease) var(--reveal-delay, 0s) both;
+  will-change: opacity, transform;
+}
+
+[data-mount-reveal="y30"] {
+  animation: mod-mount-y30 0.9s var(--mod-ease) var(--reveal-delay, 0s) both;
+  will-change: opacity, transform;
+}
+
+[data-mount-reveal="fade"] {
+  animation: mod-mount-fade 0.9s var(--mod-ease) var(--reveal-delay, 0s) both;
+  will-change: opacity;
+}
+
+/* Scroll Reveal System — Exact 0.9s cubic-bezier(0.22, 1, 0.36, 1) @ threshold 0.2 (0.8s @ 0.3 for newsletter) */
+[data-reveal] {
+  opacity: 0;
+  transform: translate3d(0, var(--reveal-y, 40px), 0);
+  transition: opacity var(--reveal-dur, 0.9s) var(--mod-ease)
+      var(--reveal-delay, 0s),
+    transform var(--reveal-dur, 0.9s) var(--mod-ease) var(--reveal-delay, 0s);
+  will-change: opacity, transform;
+}
+
+[data-reveal="y50"] {
+  --reveal-y: 50px;
+}
+
+[data-reveal="y40"] {
+  --reveal-y: 40px;
+}
+
+[data-reveal="y30"] {
+  --reveal-y: 30px;
+}
+
+[data-reveal="y24"] {
+  --reveal-y: 24px;
+}
+
+[data-reveal="fade"] {
+  --reveal-y: 0px;
+}
+
+[data-reveal="newsletter"] {
+  --reveal-y: 40px;
+  --reveal-dur: 0.8s;
+}
+
+[data-reveal][data-revealed="true"] {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+/* Nav link underline hover */
+.mod-nav-link {
+  position: relative;
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--mod-ink);
+  text-decoration: none;
+  padding-bottom: 2px;
+  transition: opacity 0.25s var(--mod-ease);
+}
+
+.mod-nav-link:hover {
+  opacity: 0.65;
+}
+
+.mod-nav-link-active {
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1px;
+}
+
+/* Tabular figures for prices and numbers */
+.tnum {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal],
+  [data-mount-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+    animation: none !important;
+  }
+  .mod-ticker-track {
+    animation: none !important;
+  }
+}
